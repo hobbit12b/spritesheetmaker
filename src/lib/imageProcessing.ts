@@ -122,10 +122,15 @@ export async function processFrames(frames: FrameRecord[], settings: ProcessingS
     out.height = settings.frameHeight;
     const octx = out.getContext('2d');
     if (!octx) continue;
-    const anchorSrc = {
-      x: item.bbox.x + item.bbox.w * pivot.x,
-      y: item.bbox.y + item.bbox.h * pivot.y
-    };
+    const anchorSrc = settings.stabilize
+      ? {
+          x: item.bbox.x + item.bbox.w * pivot.x,
+          y: item.bbox.y + item.bbox.h * pivot.y
+        }
+      : {
+          x: anchorGlobal.x,
+          y: anchorGlobal.y
+        };
     const dx = Math.round(anchorGlobal.x - anchorSrc.x);
     const dy = Math.round(anchorGlobal.y - anchorSrc.y);
     octx.clearRect(0, 0, out.width, out.height);
